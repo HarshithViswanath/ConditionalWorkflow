@@ -8,8 +8,7 @@ from langgraph.graph import StateGraph, START, END
 from langchain_groq import ChatGroq
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_huggingface import HuggingFaceEmbeddings
-from langchain_community.vectorstores import FAISS
+from langchain_community.vectorstores import FastEmbedEmbeddings
 
 load_dotenv()
 
@@ -34,7 +33,8 @@ def build_graph(
     fee_pdf: str = "fee_structure.pdf",
 ):
     """Builds retrievers + LLM + graph once and returns the compiled app."""
-    embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
+    
+    embeddings = FastEmbedEmbeddings(model_name="BAAI/bge-small-en-v1.5")
     academic_retriever = build_retriever(academics_pdf, embeddings)
     fee_retriever = build_retriever(fee_pdf, embeddings)
     llm = ChatGroq(model="openai/gpt-oss-120b", temperature=0.4)
