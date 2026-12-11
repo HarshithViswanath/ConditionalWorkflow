@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>College Assistant · your college, in your terms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <section class="hero">
+    <div id="layers"></div>
+    <div class="grain"></div>
+
+    <nav>
+      <a class="brand" href="#"><i></i>unimate</a>
+      <div class="links">
+        <span>Academics <svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>
+        <span>Fees <svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>
+        <span>Docs <svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>
+        <button class="outline" data-open>Ask now</button>
+      </div>
+    </nav>
+
+    <h1>
+      <span class="slot" id="slot">
+        <span class="ic"><span class="bob"><img id="icon" alt=""></span></span><span class="word" id="word">Ask</span>
+      </span>
+      <span class="l2">in your terms</span>
+    </h1>
+
+    <div class="row">
+      <div class="chips" role="radiogroup" aria-label="Your programme">
+        <button class="chip on" role="radio" aria-checked="true">BCA</button>
+        <button class="chip" role="radio" aria-checked="false">BBA</button>
+        <button class="chip" role="radio" aria-checked="false">B.Com (H)</button>
+      </div>
+      <button class="outline cta" id="cta" data-open>Ask the assistant</button>
+      <p class="cap">Answers come from your official academics handbook<br>and fee structure, matched to your programme.</p>
+    </div>
+  </section>
+
+  <section class="strip">
+    <svg class="notch" viewBox="0 0 1440 62" preserveAspectRatio="none"><path fill="#FBF6EF" d="M0 62 H1062 C1092 62 1098 54 1116 34 C1138 9 1146 1 1178 1 H1440 V62 Z"/></svg>
+    <h2>Good answers come<br>from the source</h2>
+    <div class="stats">
+      <div><b>2</b><span>Official documents</span></div>
+      <div><b>3</b><span>Programmes covered</span></div>
+      <div><b>24/7</b><span>Ready when you are</span></div>
+    </div>
+    <svg class="sprout" viewBox="0 0 120 120" fill="none" stroke="#0D0D0C" stroke-width="1.6" stroke-linecap="round"><path d="M10 108h100M60 108V52M60 70C42 70 30 58 28 40c18 0 30 10 32 30zM60 56C60 38 72 26 92 24c0 20-12 32-32 32z"/></svg>
+  </section>
+</div>
+
+<aside id="chat" aria-hidden="true" aria-label="College assistant chat">
+  <header>
+    <div><strong>unimate</strong><small id="who">Chatting as BCA</small></div>
+    <button id="close" aria-label="Close chat">&times;</button>
+  </header>
+  <div id="msgs">
+    <div class="empty" id="empty">
+      <p>Ask about attendance, exams, grading or fees.</p>
+      <button class="sample">What is the minimum attendance to sit for exams?</button>
+      <button class="sample">What happens if I pay my fees late?</button>
+      <button class="sample">How is my final grade calculated?</button>
+    </div>
+  </div>
+  <form id="form">
+    <input id="input" placeholder="Type your question" autocomplete="off" required>
+    <button type="submit">Send</button>
+  </form>
+</aside>
+<script src="app.js"></script>
+</body>
+</html>
