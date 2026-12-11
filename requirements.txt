@@ -8,4 +8,4 @@ langchain-groq
 langchain-community
 langchain-text-splitters
 pypdf
-rank_bm25
+fastembed
