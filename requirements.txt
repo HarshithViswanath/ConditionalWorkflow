@@ -8,4 +8,6 @@ langchain-groq
 langchain-community
 langchain-text-splitters
 pypdf
-fastembed
+sentence-transformers
+faiss-cpu
+langchain-huggingface
