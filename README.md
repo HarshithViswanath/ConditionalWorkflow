@@ -136,16 +136,6 @@ cd ConditionalAI
 
 ---
 
-## ☁️ Deployment
-
-Deployed on **Render** as a Python web service.
-
-- **Build command:** `pip install -r requirements.txt`
-- **Start command:** `uvicorn server:app --host 0.0.0.0 --port $PORT`
-- **Environment variables:** `GROQ_API_KEY` and `PYTHON_VERSION=3.12.3`
-
----
-
 ## 🗺️ Roadmap
 
 - [ ] Source citations (page numbers from the PDFs)
