@@ -2,11 +2,6 @@
 
 An AI assistant that answers student questions about **academics and fees**, using the college's own documents. A **LangGraph** workflow reads each question, routes it to the right knowledge source (academics handbook or fee structure), and generates an answer grounded in that document.
 
-🔗 **Live Demo:** [add your deployed link here]
-🎬 **Demo Video:** [add a YouTube/Loom link here]
-
----
-
 ## ✨ Features
 
 - 🧭 **Conditional routing**: a LangGraph graph decides whether a question is about academics, fees, or something else, then follows the matching path
@@ -90,48 +85,6 @@ ConditionalAI/
 git clone https://github.com/HarshithViswanath/ConditionalAI.git
 cd ConditionalAI
 ```
-
-### 2. Create a virtual environment
-
-```bash
-python -m venv .venv
-
-# Windows
-.venv\Scripts\activate
-
-# macOS / Linux
-source .venv/bin/activate
-```
-
-### 3. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Configure environment variables
-
-Copy `.env.example` to `.env` and add your key:
-
-```bash
-cp .env.example .env
-```
-
-```env
-GROQ_API_KEY=your_key_here
-```
-
-> **Never commit your `.env` file.**
-
-### 5. Run the app
-
-```bash
-uvicorn server:app --reload
-```
-
-Open **http://127.0.0.1:8000** in your browser.
-
----
 
 ## 🔌 API
 
