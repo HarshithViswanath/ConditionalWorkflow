@@ -1,31 +1,134 @@
-"""FastAPI server: serves the web UI and exposes the LangGraph assistant at /api/chat.
-Run:  uvicorn server:app --reload   then open http://127.0.0.1:8000
+
 """
+FastAPI server for College Assistant.
+
+Run:
+    uvicorn server:app --reload
+
+Open:
+    http://127.0.0.1:8000
+"""
+
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from college_assistant import build_graph, ask
 
-app = FastAPI()
-graph = build_graph("academics_handbook.pdf", "fee_structure.pdf")  # built once at startup
 
+# ---------- Application Startup ----------
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+
+    print("\nInitializing College Assistant...")
+
+    try:
+        app.state.graph = build_graph(
+            "academics_handbook.pdf",
+            "fee_structure.pdf"
+        )
+
+        print("College Assistant initialized successfully!")
+
+    except Exception as e:
+        print(f"Initialization failed: {e}")
+        raise
+
+    yield
+
+    print("College Assistant shutting down...")
+
+
+# ---------- FastAPI Application ----------
+
+app = FastAPI(
+    title="College Assistant API",
+    description="LangGraph-powered College RAG Assistant",
+    version="1.0.0",
+    lifespan=lifespan
+)
+
+
+# ---------- Request Model ----------
 
 class Chat(BaseModel):
-    programme: str = "BCA"
-    message: str
 
+    programme: str = Field(
+        default="BCA",
+        min_length=1
+    )
+
+    message: str = Field(
+        min_length=1
+    )
+
+
+# ---------- Health Check ----------
+
+@app.get("/api/health")
+def health():
+
+    return {
+        "status": "healthy",
+        "service": "College Assistant API"
+    }
+
+
+# ---------- Chat API ----------
 
 @app.post("/api/chat")
 def chat(body: Chat):
-    text = body.message.strip()
-    if not text:
-        raise HTTPException(400, "Message is empty")
+
+    message = body.message.strip()
+    programme = body.programme.strip()
+
+    if not message:
+        raise HTTPException(
+            status_code=400,
+            detail="Message cannot be empty"
+        )
+
+    if not programme:
+        raise HTTPException(
+            status_code=400,
+            detail="Programme cannot be empty"
+        )
+
     try:
-        out = ask(graph, body.programme, text)
-    except Exception as e:  # missing GROQ_API_KEY, network, etc.
-        raise HTTPException(500, str(e))
-    return {"answer": out["answer"], "route": out["route"]}
+
+        graph = app.state.graph
+
+        result = ask(
+            graph,
+            programme,
+            message
+        )
+
+        return {
+            "answer": result["answer"],
+            "route": result["route"]
+        }
+
+    except Exception as e:
+
+        print(f"Chat API Error: {e}")
+
+        raise HTTPException(
+            status_code=500,
+            detail="Failed to process your question"
+        )
 
 
-app.mount("/", StaticFiles(directory="static", html=True), name="static")
+# ---------- Frontend Static Files ----------
+
+app.mount(
+    "/",
+    StaticFiles(
+        directory="static",
+        html=True
+    ),
+    name="static"
+)

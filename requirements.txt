@@ -11,3 +11,4 @@ pypdf
 sentence-transformers
 faiss-cpu
 langchain-huggingface
+langchain-classic
